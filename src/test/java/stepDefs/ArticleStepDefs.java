@@ -95,12 +95,29 @@ public void user_clicks_on_publish() {
 
 @Then("Article is created with title {string}")
 
-public void article_should_be_created_with_title(String title) {
+public void article_is_created_with_title(String title) {
   
 	Assert.assertEquals(articleactionspage.articlename(),title);
 	
 
 
+}
+
+
+@Given ("User navigates to Global feed")
+
+public void user_navigates_to_global_feed() 
+{
+	articleactionspage.navigatetohome();
+	createupdatearticlepage.navigatetoGlobalFeed();
+	
+}
+
+@Given("Article with title {string} is displayed in Global feed")
+public void article_with_title_is_displayed_in_global_feed(String title) {
+	
+	Assert.assertTrue(createupdatearticlepage.verifyarticleexistsinglobalfeed(title));  
+	
 }
 
 
@@ -116,7 +133,7 @@ public void article_should_be_created_with_title(String title) {
 @Given("User selects the article")
 public void user_selects_the_article(DataTable dataTable) {
 
-	articleactionspage.navigatetohome();
+	//articleactionspage.navigatetohome();
 	List<Map<String,String>> titles =dataTable.asMaps();
 	String title = titles.get(0).get("Title");
 	createupdatearticlepage.selectarticle(title);
@@ -133,14 +150,25 @@ public void user_is_on_edit_article_page()
 
 
 
-@When("updates the details {string}")
-public void updates_the_details(String title) 
+@Given("updates the details")
+public void updates_the_details(DataTable dataTable) 
 
 {
+	List<Map<String,String>> titles= dataTable.asMaps();
+	
+	String title=titles.get(0).get("Updated Title");
 	createupdatearticlepage.NewArticle(title, "description", "body", "tag");
+
+}
+
+//@When("updates the details {string}")
+//public void updates_the_details(String title) 
+
+//{
+	//createupdatearticlepage.NewArticle(title, "description", "body", "tag");
 	
   
-}
+//}
 
 
 @When("User clicks on Update")

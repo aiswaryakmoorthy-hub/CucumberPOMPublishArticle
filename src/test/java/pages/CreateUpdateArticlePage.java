@@ -72,8 +72,14 @@ public void NewArticle(String Title,String Description,String Body,String Tags) 
 	
 	inpArticleTitle.clear();
 	inpArticleTitle.sendKeys(Title);
+	
+	inpArticledescription.clear();
 	inpArticledescription.sendKeys(Description);
+	
+	inpArticleBody.clear();
 	inpArticleBody.sendKeys(Body);
+	
+	inpArticleTags.clear();
 	inpArticleTags.sendKeys(Tags);
 	
 	
@@ -116,14 +122,30 @@ public boolean Loginconfirmation()
 }
 
 
+public void navigatetoGlobalFeed() {
+
+	wait.until(ExpectedConditions.elementToBeClickable(btnGlobalFeed)).click();
+	
+}
+
+public boolean verifyarticleexistsinglobalfeed(String title) {
+	
+	
+	WebElement articletitle=driver.findElement(By.xpath("//div//h1[contains(text(), '"+title+"')]"));
+	
+	return articletitle.isDisplayed();
+
+}
+
+
 public void selectarticle(String title)
 
 {
 	
-	wait.until(ExpectedConditions.elementToBeClickable(btnGlobalFeed)).click();
+	//wait.until(ExpectedConditions.elementToBeClickable(btnGlobalFeed)).click();
 	
 	
-	wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath("//div/a/h1[contains(text(), '"+title+"')]"))));
+	wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.xpath("//div/a/h1[contains(text(), '"+title+"')]"))));
 	
 	act.scrollToElement(driver.findElement(By.xpath("//div/a/h1[contains(text(), '"+title+"')]"))).perform();
 	driver.findElement(By.xpath("//div/a/h1[contains(text(), '"+title+"')]")).click();
